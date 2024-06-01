@@ -56,3 +56,32 @@ How do I store data in my container?
 
 For more information about how to store data with Docker containers, see 
 [Managing data in Docker.](https://docs.docker.com/storage/)
+
+
+**Contents of a Dockerfile**:
+
+For more information about Dockerfile instructions, see [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
+
+    FROM: Defines the base image. All the instructions that follow are run in a container launched from the base image.
+    WORKDIR: Sets the working directory for the subsequence instructions.
+    ENV: Sets environment variables.
+    COPY: Copies files and directories into the container image.
+    RUN: Runs commands in the new container. This instruction commits a new layer on top of the present layer.
+    CMD: Sets the default command to run when the container is launched.
+    EXPOSE: Is used to document the containers that the port exposes.
+
+**Docker commands**
+
+For more information, see the full reference for the [docker base command](https://docs.docker.com/engine/reference/commandline/docker/).
+
+1. **docker build**: Builds an image from a Dockerfile. In the demonstration, we pass -t to tag the image that’s created.
+
+1. **docker run**: Creates and starts a container. In the demonstration, we use -p to expose ports, -e to set environment variables, and -v to bind mount volumes.
+
+1. **docker exec**: Runs a command in a running container.
+
+1. **docker stop**: Stops a container.
+
+1. **docker rm**: Removes a container. Use -f to force the remove.
+
+
