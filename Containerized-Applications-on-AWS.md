@@ -9,4 +9,3 @@ Containers rely on two features of the Linux kernel:
 **Virtual Machines Vs Containers:**
 
 [[https://github.com/rajeshamdev/aws/blob/main/images/VMVsContainers.png]]
-
