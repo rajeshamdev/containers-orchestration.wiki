@@ -87,7 +87,7 @@ For more information, see the full reference for the [docker base command](https
 1. **docker rm**: Removes a container. Use -f to force the remove.
 
 
-
+***
 
 
 **Docker Hub**: Docker Hub is a popular repository for container images. It offers a variety of sources for container images that you can use, including images from container community developers, open-source projects, and software vendors. For more information about Docker Hub, see 
