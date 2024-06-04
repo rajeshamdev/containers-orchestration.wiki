@@ -54,6 +54,10 @@ For more information about the basic components of the Docker platform and how t
 
 1. **Image registry**: An image registry is a repository where you can store container images. You can store the images either publicly or privately. From the repository, images can be pulled and deployed, or used by other developers. 
 
+
+[[https://github.com/rajeshamdev/aws/blob/main/images/docker-architecrure.png]]
+
+
 How do I store data in my container?
 
 For more information about how to store data with Docker containers, see 
