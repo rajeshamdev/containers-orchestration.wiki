@@ -102,3 +102,90 @@ For more information, see the full reference for the [docker base command](https
 
 
 **AWS App Runner**: AWS App Runner provides a way to run your containerized application on AWS infrastructure. You only need to supply a container image or application source to App Runner. App Runner creates all the infrastructure needed to host your application, and it also supplies you with an HTTP endpoint. App Runner serves your application with end-to-end encryption. As load increases, it will also scale within parameters that you define.
+
+
+## Week 1 FAQs
+
+1. Where can I find the list of available Dockerfile instructions?
+
+A: The Docker documentation does a good job of providing a list of instructions you can use with examples and explanations at 
+[Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
+
+
+1. Is there an application programming interface (API) reference for the Docker engine?
+
+A: Yes. For more information, see [Develop with Docker Engine API](https://docs.docker.com/engine/api/).
+
+
+1. What is the difference between virtual machines (VMs) and containers?
+
+A: VMs make it possible to host multiple isolated guest operating systems (OSs) on top of a host machine by virtualizing the hardware environment and sharing host resources with guest OSs. Each guest OS must have its own full guest OS. The guest OS interacts with the hypervisor, which then interacts with the host OS.
+
+With containers, the OS is virtualized. Each container doesn’t need a full guest OS, and multiple containers on the same host can share layers where appropriate. This makes each container lightweight in nature when compared to VMs. The containers interact with the containerization engine (such as Docker) instead of with the hypervisor. That being said, you can run containers on top of VMs. So, these two technologies are not mutually exclusive. When running containers on AWS, both VMs and containers are being used together.
+
+
+1. Does the data that my applications write to the writable layer persist?
+
+A: No, any data that’s stored in the writable layer doesn’t persist when the container no longer exists. For more information, see 
+[Manage data in Docker](https://docs.docker.com/storage/).
+
+
+1. How does persistent storage work with containers?
+
+
+A: With containers, you have a few options for storing data in a persistent manner. You can use Docker volumes or bind mounts. You can also use external databases, caches, object storage, or file storage.
+
+For more information about when and how to use volumes and bind mounts, see [Manage data in Docker.](https://docs.docker.com/storage/)
+
+
+For more information about available caching and database services for persistent storage on AWS, see 
+[Best Practices – Persistent storage](https://docs.aws.amazon.com/AmazonECS/latest/bestpracticesguide/storage.html) and [Cloud Storage on AWS](https://aws.amazon.com/products/storage/).
+
+
+1. What’s the difference between Amazon Elastic Compute Cloud (Amazon EC2) and containers?
+
+A: Amazon EC2 is an AWS service that provides virtual machines on demand. Containers can be hosted on top of Amazon EC2, which you will learn more about in Week 2 of the course.
+
+
+1. How can I discover base images to use in my projects?
+
+A. It’s common practice to use public base images as the starting point for containerized application development. Using the work that other developers have done can help you speed up your application development. You can find many different community images at [Docker Hub](https://hub.docker.com/) and in the [Amazon ECR Public Gallery](https://gallery.ecr.aws/).
+
+For example, say that you need to containerize an application that uses MySQL. Instead of including the installation instructions for MySQL in your Dockerfile, you can instead start by using the [MySQL public base image from Docker Hub](https://hub.docker.com/_/mysql). You could then include instructions in your Dockerfile to add any other libraries or features that are needed (such as backup tools, for example).
+
+
+1. How can I scan my images for security vulnerabilities?
+
+A: You can use many tools to scan your container images for vulnerabilities. Ideally, you would perform the scan immediately after a container is checked into a repository. Amazon Elastic Container Registry (Amazon ECR) provides built-in image scanning for vulnerabilities.
+
+Amazon ECR offers the following scanning types:
+
+Enhanced scanning: 
+
+Amazon ECR integrates with Amazon Inspector to provide automated, nearly continuous scanning of your repositories. 
+
+Your container images are scanned for vulnerabilities in both operating systems and programming language packages. 
+
+As new vulnerabilities appear, the scan results are updated, and Amazon Inspector notifies you by emitting an event to Amazon EventBridge.
+
+
+Basic scanning: 
+
+Amazon ECR uses the Common Vulnerabilities and Exposures (CVEs) database from the open-source Clair project. 
+
+With basic scanning, you have a couple of options:
+
+ First, you can configure your repositories to scan on push. 
+
+You can also perform manual scans, and Amazon ECR will provide a list of scan findings.
+
+
+For more information about Amazon ECR image scanning, see [Image scanning](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html).
+
+For more information about open-source image-scanning tools, see [5 open source tools for container security](https://opensource.com/article/18/8/tools-container-security) on [opensource.com](https://opensource.com/).
+
+
+1. Do I need to use Amazon Elastic Container Registry (Amazon ECR) to use AWS container-hosting services?
+
+A: No. You can also use other container registry services to integrate with AWS container-hosting services (such as Docker Hub, for example). For more information, see the AWS Blog post [Authenticating with Docker Hub for AWS Container Services](https://aws.amazon.com/blogs/containers/authenticating-with-docker-hub-for-aws-container-services/).
+
