@@ -60,7 +60,7 @@ For more information about the basic components of the Docker platform and how t
 [[https://github.com/rajeshamdev/aws/blob/main/images/docker-architecrure.png]]
 
 
-**Contents of a Dockerfile**:
+## Dockerfile:
 
 For more information about Dockerfile instructions, see [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
 
@@ -72,7 +72,7 @@ For more information about Dockerfile instructions, see [Dockerfile reference](h
     CMD: Sets the default command to run when the container is launched.
     EXPOSE: Is used to document the containers that the port exposes.
 
-**Docker commands**
+## Docker commands
 
 For more information, see the full reference for the [docker base command](https://docs.docker.com/engine/reference/commandline/docker/).
 
