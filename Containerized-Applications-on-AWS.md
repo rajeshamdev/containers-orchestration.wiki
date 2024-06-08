@@ -60,7 +60,7 @@ For more information about the basic components of the Docker platform and how t
 [[https://github.com/rajeshamdev/aws/blob/main/images/docker-architecrure.png]]
 
 
-## Dockerfile:
+## Dockerfile
 
 For more information about Dockerfile instructions, see [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
 
@@ -97,6 +97,7 @@ For more information, see the full reference for the [docker base command](https
 **Docker Hub**: Docker Hub is a popular repository for container images. It offers a variety of sources for container images that you can use, including images from container community developers, open-source projects, and software vendors. For more information about Docker Hub, see 
 [Docker Hub](https://www.docker.com/products/docker-hub/).
 
+## Docker repos
 
 **Amazon ECR**: Amazon Elastic Container Registry (Amazon ECR) is a private, container image registry. With Amazon ECR, you can create multiple repositories to store and share your container images. To make it easier to deploy your containerized application, Amazon ECR integrates with other AWS services—such as Amazon Elastic Container Service (Amazon ECS), Amazon Elastic Kubernetes Service (Amazon EKS), and AWS Lambda.
 
