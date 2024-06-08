@@ -76,15 +76,19 @@ For more information about Dockerfile instructions, see [Dockerfile reference](h
 
 For more information, see the full reference for the [docker base command](https://docs.docker.com/engine/reference/commandline/docker/).
 
-1. **docker build**: Builds an image from a Dockerfile. In the demonstration, we pass -t to tag the image that’s created.
+1. **docker build**: Builds an image from a Dockerfile. In the demonstration, we pass -t to tag the image that’s created. Example: `docker build -t first-container .`
 
-1. **docker run**: Creates and starts a container. In the demonstration, we use -p to expose ports, -e to set environment variables, and -v to bind mount volumes.
+1. **docker image ls**: List docker images.
+
+1. **docker run**: Creates and starts a container. In the demonstration, we use -p to expose ports, -e to set environment variables, and -v to bind mount volumes. Example: `docker run -d -p 8080:8080 --name webapp first-container`
+
+1. **docker ps**: view the running containers.
+
+1. **docker logs**: view the logs captured from container. Example: `docker logs webapp`
 
 1. **docker exec**: Runs a command in a running container.
 
-1. **docker stop**: Stops a container.
-
-1. **docker rm**: Removes a container. Use -f to force the remove.
+1. **docker stop/rm**: stop and remove the container. Example: `docker stop webapp; docker rm webapp`
 
 
 ***
