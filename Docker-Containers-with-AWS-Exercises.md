@@ -1,2 +1,2 @@
-1. [Week1 First Container]()
-1. [Week1 ECR and App Runner](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/DEV-AWS-MO-ContainersRedux/exercise-2-apprunner.html)
+1. [Week1 Exercise 1 - First Container](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/DEV-AWS-MO-ContainersRedux/exercise-1-firstcontainer.html)
+1. [Week1 Exercise 2 - Using Amazon ECR and AWS App Runner](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/DEV-AWS-MO-ContainersRedux/exercise-2-apprunner.html)
