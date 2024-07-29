@@ -3,6 +3,11 @@
 Containers provide a standard way to package your application's code, configurations, and dependencies into a single object. Containers share an operating system that's installed on the server. They run as resource-isolated processes, and are designed to provide quick, reliable, and consistent deployments—regardless of environment. For more information about containers and their benefits, see 
 [Containers Deep Dive](https://aws.amazon.com/getting-started/deep-dive-containers/#:~:text=Containers%20provide%20a%20standard%20way,consistent%20deployments%2C%20regardless%20of%20environment.).
 
+Containers rely on two features of the Linux kernel:
+1. `cgroups:` are used to **limit the resources** available to a container, like CPU and memory.
+2. `namespaces:` create a view of the operating system that is **isolated** to your container.
+
+
 Containers offer a number of advantages for packaging, deploying, and running applications:
  * **Portability**: Benefit from a consistent runtime environment that can run on any platform that supports the container runtime.
  * **Scalability**: Scale applications up or down, based on demand, with lightweight and easily replicated containers.
@@ -11,9 +16,6 @@ Containers offer a number of advantages for packaging, deploying, and running ap
  * **Isolation**: Improve security and reliability with containers' process-level isolation, with which applications running in separate containers cannot interfere with each other, improving security and reliability.
  * **Agility**: Reduce the time that it takes to bring new features or applications to market by quickly packaging and deploying applications.
 
-Containers rely on two features of the Linux kernel:
-1. `cgroups:` are used to **limit the resources** available to a container, like CPU and memory.
-2. `namespaces:` create a view of the operating system that is **isolated** to your container.
 
 For more information about how namespaces and control groups (cgroups) work with containers, see 
 [What are Namespaces and cgroups, and how do they work? ](https://www.nginx.com/blog/what-are-namespaces-cgroups-how-do-they-work/)
