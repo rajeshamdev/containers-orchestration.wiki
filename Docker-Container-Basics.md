@@ -4,12 +4,12 @@ Containers provide a standard way to package your application's code, configurat
 [Containers Deep Dive](https://aws.amazon.com/getting-started/deep-dive-containers/#:~:text=Containers%20provide%20a%20standard%20way,consistent%20deployments%2C%20regardless%20of%20environment.).
 
 Containers offer a number of advantages for packaging, deploying, and running applications:
- * Portability: Benefit from a consistent runtime environment that can run on any platform that supports the container runtime.
- * Scalability: Scale applications up or down, based on demand, with lightweight and easily replicated containers.
- * Consistency: Ensure that the application runs the same way in all environments with a consistent runtime environment.
- * Efficiency: Use fewer resources than traditional virtual machines with lightweight containers.
- * Isolation: Improve security and reliability with containers' process-level isolation, with which applications running in separate containers cannot interfere with each other, improving security and reliability.
- * Agility: Reduce the time that it takes to bring new features or applications to market by quickly packaging and deploying applications.
+ * **Portability**: Benefit from a consistent runtime environment that can run on any platform that supports the container runtime.
+ * **Scalability**: Scale applications up or down, based on demand, with lightweight and easily replicated containers.
+ * **Consistency**: Ensure that the application runs the same way in all environments with a consistent runtime environment.
+ * **Efficiency**: Use fewer resources than traditional virtual machines with lightweight containers.
+ * **Isolation**: Improve security and reliability with containers' process-level isolation, with which applications running in separate containers cannot interfere with each other, improving security and reliability.
+ * **Agility**: Reduce the time that it takes to bring new features or applications to market by quickly packaging and deploying applications.
 
 Containers rely on two features of the Linux kernel:
 1. `cgroups:` are used to **limit the resources** available to a container, like CPU and memory.
