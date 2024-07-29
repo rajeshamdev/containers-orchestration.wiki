@@ -97,7 +97,7 @@ For more information, see the full reference for the [docker base command](https
 
 1. **docker logs**: view the logs captured from container. Example: `docker logs webapp`
 
-1. **docker exec**: Runs a command in a running container.
+1. **docker exec**: Runs a command in a running container. Example: `docker exec -it <id> sh` (connect to container interactively and run bash).
 
 1. **docker stop/rm**: stop and remove the container. Example: `docker stop webapp; docker rm webapp`
 
