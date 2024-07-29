@@ -1,6 +1,6 @@
 Dockers Containers and Orchestration
 
-1. [Basics](https://github.com/rajeshamdev/aws/wiki/Containerized-Applications-on-AWS)
+1. [Basics](https://github.com/rajeshamdev/containers-orchestration/wiki/Docker-Container-Basics)
 
 
 AWS Exercises
