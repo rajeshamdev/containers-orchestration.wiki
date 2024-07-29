@@ -1,4 +1,4 @@
-# Introduction
+# Containers
 
 Containers provide a standard way to package your application's code, configurations, and dependencies into a single object. Containers share an operating system that's installed on the server. They run as resource-isolated processes, and are designed to provide quick, reliable, and consistent deployments—regardless of environment. For more information about containers and their benefits, see 
 [Containers Deep Dive](https://aws.amazon.com/getting-started/deep-dive-containers/#:~:text=Containers%20provide%20a%20standard%20way,consistent%20deployments%2C%20regardless%20of%20environment.).
@@ -51,7 +51,7 @@ For more information about the benefits and use cases for using containers on AW
 For more information about the basic components of the Docker platform and how they work together, see 
 [Docker overview](https://docs.docker.com/get-started/overview/).
 
-## Docker Architecture
+**Docker Architecture**
 
 1. **Docker daemon**: The Docker daemon runs on a host and listens for API calls to manage Docker objects. For example, if you want to build an image, run a container, or create a volume, you can use the Docker command line interface (CLI) to create the request. The request will then be submitted to the Docker daemon to be managed.
 
@@ -70,7 +70,7 @@ For more information about the basic components of the Docker platform and how t
 [[https://github.com/rajeshamdev/aws/blob/main/images/docker-architecrure.png]]
 
 
-## Dockerfile
+**Dockerfile**
 
 For more information about Dockerfile instructions, see [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
 
@@ -82,7 +82,8 @@ For more information about Dockerfile instructions, see [Dockerfile reference](h
     CMD: Sets the default command to run when the container is launched.
     EXPOSE: Is used to document the containers that the port exposes.
 
-## Docker commands
+
+**Docker commands**
 
 For more information, see the full reference for the [docker base command](https://docs.docker.com/engine/reference/commandline/docker/).
 
@@ -107,7 +108,7 @@ For more information, see the full reference for the [docker base command](https
 **Docker Hub**: Docker Hub is a popular repository for container images. It offers a variety of sources for container images that you can use, including images from container community developers, open-source projects, and software vendors. For more information about Docker Hub, see 
 [Docker Hub](https://www.docker.com/products/docker-hub/).
 
-## Docker repos
+**Docker repos**
 
 **Amazon ECR**: Amazon Elastic Container Registry (Amazon ECR) is a private, container image registry. With Amazon ECR, you can create multiple repositories to store and share your container images. To make it easier to deploy your containerized application, Amazon ECR integrates with other AWS services—such as Amazon Elastic Container Service (Amazon ECS), Amazon Elastic Kubernetes Service (Amazon EKS), and AWS Lambda.
 
@@ -119,7 +120,7 @@ For more information, see the full reference for the [docker base command](https
 **AWS App Runner**: AWS App Runner provides a way to run your containerized application on AWS infrastructure. You only need to supply a container image or application source to App Runner. App Runner creates all the infrastructure needed to host your application, and it also supplies you with an HTTP endpoint. App Runner serves your application with end-to-end encryption. As load increases, it will also scale within parameters that you define.
 
 
-## Week 1 FAQs
+**Week 1 FAQs**
 
 1. Where can I find the list of available Dockerfile instructions?
 
