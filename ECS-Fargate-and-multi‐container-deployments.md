@@ -57,4 +57,61 @@ For more information about task definitions, see
 [Amazon ECS task definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html).
    * Task: A task is a running instantiation of your task definition.
    * Service: A service runs a specified number of tasks simultaneously on your cluster. For more information about services, see 
-[Amazon ECS services](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
+   [Amazon ECS services](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)
+
+
+**Scheduling tasks with Amazon ECS**
+
+To run a task on Amazon Elastic Container Service (Amazon ECS), you must schedule it. The scheduling engine
+determines how and when to launch a task. There are multiple ways you can schedule tasks: through service
+scheduling, manual scheduling, cron scheduling, or by using custom schedulers. For more information about
+scheduling tasks on Amazon ECS, see [Scheduling Amazon ECS tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/scheduling_tasks.html).
+
+**Placing tasks with Amazon ECS**
+
+After you determine when you want to run a task through scheduling, Amazon ECS then needs to determine
+where to run the task, and how to place that task based on requirements that you define. For more
+information about task placement on Amazon ECS, see 
+[Amazon ECS task placement](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement.html).
+
+
+**Launch types**
+
+For Amazon ECS, the launch type you choose, either EC2 or Fargate, is chosen when you run a service or launch a task.
+ * Fargate launch type: Run your containerized applications without the need to provision and manage the backend
+   infrastructure. AWS Fargate is the serverless way to host your Amazon ECS workloads.
+ * EC2 launch type: Run your containerized applications on Amazon EC2 instances that you register to your Amazon ECS
+   cluster and manage yourself.
+
+For more information about launch types, see [Amazon ECS Launch types.](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html)
+
+**Capacity providers**
+
+Capacity providers manage the infrastructure that the tasks in your clusters use. For more information
+about capacity providers and how to use them, see this blog post by Adam Keller: 
+[Managing compute for Amazon ECS clusters with capacity providers](https://aws.amazon.com/blogs/containers/managing-compute-for-amazon-ecs-clusters-with-capacity-providers/). For more detailed information about capacity providers, see 
+[Amazon ECS capacity providers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-capacity-providers.html).
+
+
+**Scaling your cluster**
+
+Amazon ECS cluster auto scaling provides control over how you scale the Amazon Elastic Compute
+Cloud (Amazon EC2) instances within a cluster. When you use managed scaling, Amazon ECS creates
+the infrastructure for the Auto Scaling group capacity provider, and manages the scale-in and
+scale-out actions of the Auto Scaling group based on your clusters' task load. For more information
+about cluster auto scaling, see [Amazon ECS cluster auto scaling](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-auto-scaling.html).
+
+
+**Scaling your tasks**
+
+To scale your tasks automatically based on demand, you can use service auto scaling. Amazon ECS
+publishes Amazon CloudWatch metrics with your service’s average CPU and memory usage. You can then
+use these metrics to scale your service as demand changes. For more information about scaling tasks,
+see [Service auto scaling](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html).
+
+**Service Discovery with AWS Cloud Map**
+
+Amazon ECS uses AWS Cloud Map for service discovery. For more information about how Amazon ECS integrates
+with AWS Cloud Map, see [Service Discovery](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html)
+
+
