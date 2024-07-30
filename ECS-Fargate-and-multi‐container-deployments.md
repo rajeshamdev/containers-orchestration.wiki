@@ -115,3 +115,21 @@ Amazon ECS uses AWS Cloud Map for service discovery. For more information about 
 with AWS Cloud Map, see [Service Discovery](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html)
 
 
+
+For more information about Amazon Elastic Container Service (Amazon ECS), consider watching AWS conference talks on YouTube, such as 
+[AWS re:Invent 2021 - The powerful simplicity of Amazon ECS](https://www.youtube.com/watch?v=8M-R6ObwjuQ).
+
+
+**Amazon ECS best practices**
+
+For more information about best practices with Amazon ECS, see 
+[Amazon Elastic Container Service Best Practices Guide](https://docs.aws.amazon.com/AmazonECS/latest/bestpracticesguide/intro.html).
+
+
+**Amazon ECS troubleshooting**
+To collect diagnostic information and troubleshoot issues quickly, you can 
+[Use Amazon ECS exec for debugging.](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html)
+For more information about troubleshooting Amazon ECS deployments, see 
+[Amazon ECS troubleshooting](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html).
+
+
