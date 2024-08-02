@@ -39,8 +39,8 @@ ECS -> Services -> Service Name -> Deployments logs
 Fortunately, this error log was clear enough to look for possible issues. Here are the issues:
 
 1. The container instances (EC2) vCPU and Memory was small.
-1. The task created matched vCPU and Memory size with container instances. It's better to keep it small than EC2.
-1. Containers CPU/Memory (soft limit) also matched with the task.
+1. The Task's vCPU and Memory size was same as EC2.
+1. Containers CPU/Memory (soft limit) also the same as the Task.
 
 This is a bad configuration. Ideally:
 1. All container resources in the Task should be less than Task resources
@@ -49,7 +49,7 @@ This is a bad configuration. Ideally:
 After fixing this, the containers started OK as expected.
 
 But the golang service was not reachable on port 8080. I connected to EC2 instances (so creating ssh key pair during the Infrastructure
-creation was important).
+creation was important). `docker ps, lsof, netstat ecs-agent logs` are other good tools to root cause the issue.
 
       mars ~ $ ssh -i ecs.pem ec2-user@3.141.33.35
       
@@ -66,6 +66,42 @@ creation was important).
     db595f7da062   amazon/amazon-ecs-pause:0.1.0                              "/pause"           About a minute ago   Up About a minute   ecs-goapp-task-definition-22-internalecspause-e8bc85eaa9e9e8846200
     fed22edaf00d   amazon/amazon-ecs-agent:latest                             "/agent"           26 minutes ago       Up 26 minutes (healthy)                 ecs-agent
      [ec2-user@ip-10-0-7-48 ~]$ 
+     [ec2-user@ip-10-0-7-48 ~]$ netstat -na | grep LISTEN
+     tcp        0      0 127.0.0.1:25            0.0.0.0:*               LISTEN     
+     tcp        0      0 127.0.0.1:51679         0.0.0.0:*               LISTEN     
+     tcp        0      0 0.0.0.0:111             0.0.0.0:*               LISTEN     
+     tcp        0      0 127.0.0.1:43313         0.0.0.0:*               LISTEN     
+     tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN     
+     tcp6       0      0 :::51678                :::*                    LISTEN     
+     tcp6       0      0 :::111                  :::*                    LISTEN     
+     tcp6       0      0 :::22                   :::*                    LISTEN  
+    [ec2-user@ip-10-0-7-48 ~]$ 
+    [ec2-user@ip-10-0-7-48 ~]$ sudo lsof -i :8080
+    [ec2-user@ip-10-0-7-48 ~]$ 
+    [ec2-user@ip-10-0-7-48 ~]$ 
+    [ec2-user@ip-10-0-7-48 ~]$ docker logs 5a2c7bfeb3e8
+    You must set ALLOW_CORS_ORIGINS in production environment
+    [GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.  
+
+    [GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+    - using env:	export GIN_MODE=release
+    - using code:	gin.SetMode(gin.ReleaseMode)
+
+    [GIN-debug] GET    /v1/api/channel/:id/insights --> github.com/rajeshamdev/analytics/youtube/utube.GetChannelInsights (4 handlers)
+    [GIN-debug] GET    /v1/api/channel/:id/videos --> github.com/rajeshamdev/analytics/youtube/utube.GetChannelVideos (4 handlers)
+    [GIN-debug] GET    /v1/api/video/:id/insights --> github.com/rajeshamdev/analytics/youtube/utube.GetVideoInsights (4 handlers)
+    [GIN-debug] GET    /v1/api/video/:id/sentiments --> github.com/rajeshamdev/analytics/youtube/utube.VideoSentiment (4 handlers)
+    [GIN-debug] GET    /v1/api/health            --> github.com/rajeshamdev/analytics/youtube/utube.HealthCheck (4 handlers)
+    serverStart starting
+    healthcheck OK
+    [GIN] 2024/08/02 - 16:39:30 | 200 |       9.282µs |       127.0.0.1 | GET      "/v1/api/health"
+    [GIN] 2024/08/02 - 17:07:34 | 200 |     117.989µs |       127.0.0.1 | GET      "/v1/api/health"
+    [ec2-user@ip-10-0-7-48 ~]$ 
+    [ec2-user@ip-10-0-7-48 ~]$ cat /var/log/ecs/ecs-agent.log
+    [ec2-user@ip-10-0-7-48 ~]$
+   
+
+
 
 As seen from the output, PORTS are not visible. This is the reason why container port 8080 is not reachable.
 The fix is, when creating Task definition, Network mode selection "bridge" fixed the issue. Here are the details
@@ -94,7 +130,8 @@ same task on a single Amazon EC2 instance when port mappings are used.
 
 1. The `none` network mode provides a task with no external network connectivity.
 
-For tasks hosted on Amazon EC2 instances, the available network modes are awsvpc, bridge, host, and none. If no network mode is specified, the bridge network mode is used by default.
+For tasks hosted on Amazon EC2 instances, the available network modes are awsvpc, bridge, host, and none.
+If no network mode is specified, the bridge network mode is used by default.
 
 
 
