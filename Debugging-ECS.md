@@ -3,7 +3,7 @@ The serverless compute such as AWS Lambda (with API Gateway) and Fargate was rel
 and run the production level workloads. But ECS with EC2 as infrastructure is slightly involved and needs
 debugging tools in the event of unexpected issues.
 
-Lets walk through the debugging steps for an issue. I was trying to host a container for Golang REST API backend server
+Lets walk through the debugging steps. I was trying to host a container for Golang REST API backend server
 in multi-zone with Auto Scaling Group. Created an ECS cluster with a container instance (so one EC2 instance) in
 two availability zones. EC2 Infra selected:
 
@@ -36,17 +36,18 @@ ECS -> Services -> Service Name -> Deployments logs
     [5efb64c4bba34de8840c4ae1131aadf2](https://us-east-2.console.aws.amazon.com/ecs/v2/clusters/dev/infrastructure/container-instances/5efb64c4bba34de8840c4ae1131aadf2?region=us-east-2
      has insufficient memory available. For more information, see the Troubleshooting section of the Amazon ECS Developer Guide.
 
-Fortunately, this error log was clear enough to look for possible issues. Here are the issues:
+Fortunately, this error log was clear enough to look for possible issues. Here are few issues:
 
 1. The container instances (EC2) vCPU and Memory was small.
-1. The Task's vCPU and Memory size was same as EC2.
+1. The Task's vCPU and Memory size was the same as EC2.
 1. Containers CPU/Memory (soft limit) also the same as the Task.
 
 This is a bad configuration. Ideally:
-1. All container resources in the Task should be less than Task resources
-1. Task resources should be less than EC2 instance resources.
+1. Task CPU/Memory resource capacity should be less than EC2 instance resource capacity.
+1. Container CPU/Memory resource capacity in the Task should be less than Task CPU/Memory resource capacity
 
-After fixing this, the containers started OK as expected.
+
+After fixing this, the containers started OK.
 
 But the golang service was not reachable on port 8080. I connected to EC2 instances (so creating ssh key pair during the Infrastructure
 creation was important). `docker ps, lsof, netstat ecs-agent logs` are other good tools to root cause the issue.
@@ -104,8 +105,10 @@ creation was important). `docker ps, lsof, netstat ecs-agent logs` are other goo
 
 
 As seen from the output, PORTS are not visible. This is the reason why container port 8080 is not reachable.
-The fix is, when creating Task definition, Network mode selection "bridge" fixed the issue. Here are the details
-from AWS console: 
+In the Task definition, the Network mode selection was updated to "bridge" from "awsvpc" which fixed the
+issue.
+
+Here are the details from AWS console: 
 
 The network mode specifies what type of networking the containers in the task use. The following are available:
 
