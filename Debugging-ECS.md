@@ -136,8 +136,11 @@ If no network mode is specified, the bridge network mode is used by default.
 
 References
 
-[Best practices for Amazon ECS task sizes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-tasksize.html)
-[Amazon ECS task definition parameters](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#network_mode?icmpid=docs_ecs_hp-task-definition)
-[serverfault question](https://serverfault.com/questions/1041439/port-mapping-didnt-happen-for-a-container-deployed-on-aws-ecsuses-ec2)
-[StackOverflow question](https://stackoverflow.com/questions/58232534/cannot-access-ports-in-aws-ecs-ec2-instance)
+1. [Best practices for Amazon ECS task sizes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-tasksize.html)
+
+1. [Amazon ECS task definition parameters](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#network_mode?icmpid=docs_ecs_hp-task-definition)
+
+1. [serverfault question](https://serverfault.com/questions/1041439/port-mapping-didnt-happen-for-a-container-deployed-on-aws-ecsuses-ec2)
+
+1. [StackOverflow question](https://stackoverflow.com/questions/58232534/cannot-access-ports-in-aws-ecs-ec2-instance)
 
