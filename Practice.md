@@ -1,1 +1,5 @@
-Coming up
+Practice:
+
+1. [Week1 Exercise 1 - First Container](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/DEV-AWS-MO-ContainersRedux/exercise-1-firstcontainer.html)
+1. [Week1 Exercise 2 - Using Amazon ECR and AWS App Runner](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/DEV-AWS-MO-ContainersRedux/exercise-2-apprunner.html)
+1. [Week2 Execercise 3 - Launching Containers with Docker Compose](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/DEV-AWS-MO-ContainersRedux/exercise-3-dockercompose.html)
