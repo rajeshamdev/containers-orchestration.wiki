@@ -154,7 +154,7 @@ This example defines a ClusterIP service, which is suitable for internal communi
 If you need external access, you might choose NodePort or LoadBalancer based on your requirements and the
 environment where Kubernetes is running.
 
-Summary of core concepts:
+**Summary of core concepts:**
 
  * A k8 cluster is made up of worker nodes where your containers run
  * You interact with a k8 API inside the control plane nodes to describe the desired state of the containers and services in your cluster.
