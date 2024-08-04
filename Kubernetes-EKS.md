@@ -29,4 +29,41 @@ networking. k8 comes with a lot of power and flexibility. This also does come wi
 some operational overhead. Amazon Elastic Kubernetes Service (EKS) fully managed, 100-percent-upstream implementation
 of k8 from AWS.
 
-kops and kubeadm, you can use to build a self-managed cluster
+
+**Core Concepts**
+
+In a k8 cluster, your containers are run on worker nodes. A cluster may have one or many worker nodes.
+When a k8 creating cluster in AWS, EC2 instances are used as nodes in my cluster. If you are self-managing
+k8, you are also turning on hosts for your control plane. The control plane hosts the k8 API. You interact
+with the API. In turn, the control plane deploys and manages containers on the worker nodes. For a highly
+available k8s cluster, you'll need multiple control plane nodes to protect against failure. There are utilities,
+like `kops and kubeadm`, you can use to build a self-managed cluster. 
+
+
+**Namespace:**
+
+A namespace is used to isolate groups of resources in a cluster. You can think of it as a cluster within a
+cluster. If two applications never interact with each other, it can make sense to create each application
+resource in different namespaces. This provides some isolation within a single cluster and prevents any
+naming clashes. Some k8 services themselves run in a special namespace.
+
+
+**pod**
+
+A Pod is the smallest k8 object. A Pod represents one or more containers running on your cluster.
+One container per Pod is a pretty common use case. If your application does require multiple, tightly
+coupled containers, you can define a Pod with multiple containers. Keep in mind, `we scale applications`
+`by scaling the number of Pods for an application`. Scaling a multiple container Pod, we'll need to create
+new Pods with all the containers in the Pod. You may choose to do this for a sidecar pattern. A sidecar
+pattern involves moving some peripheral tasks, like proxying and logging, away from application code and
+into a container that is always deployed with your application. You probably aren't creating Pods directly
+in a cluster yourself. Pods are considered ephemeral. If you ask k8 to create a Pod, the Pod will be
+scheduled to run on a node in your cluster. If the node exits, failed, or is removed to recover resources,
+it won't be launched again. Working with a workload resource, like a deployment or a job, will probably
+be a better match for your requirements.
+
+
+
+
+
+
