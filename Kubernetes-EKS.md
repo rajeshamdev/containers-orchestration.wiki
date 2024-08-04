@@ -231,3 +231,32 @@ Here’s a sample YAML configuration for an HPA that scales a Deployment based o
 
 **k8 cluster auto scaler:**
 
+**Kubernetes scaling and service discovery**
+
+Kubernetes is designed to scale with your workloads. You can scale in two different dimensions:
+ * the number of Pods hosting your application
+ * the numbers of nodes that form your cluster
+
+pods scaling options:
+ * [HorizontalPodAutoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) can observe
+   metrics to increase (or decrease) the numbers of Pods for a service
+ * [VerticalPodAutoscaler](https://docs.aws.amazon.com/eks/latest/userguide/vertical-pod-autoscaler.html) can
+   automatically adjust the resource requirements for your Pods to better inform the Kubernetes scheduler. 
+
+worker node scaling options:
+ * [Kubernetes Cluster Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler)
+ * [Karpenter](https://karpenter.sh/) can intelligently grow and shrink your worker nodes.
+
+Imagine that you are hosting a service over multiple Pods — the number of Pods might grow or shrink. How will
+dependent applications discover the location to communicate with your services?
+
+Services inside a Kubernetes cluster are accessed through their clusterIP address. The clusterIP is a
+load balanced IP address. Traffic to this IP address will be forwarded to the matching Pods for the service.
+The clusterIP is proxied by the kube-proxy that runs on each of your Kubernetes nodes. kube-proxy contains
+rules that are updated as Pods and services are created and removed.
+
+The clusterIP can be discovered by using environment variables set by k8 or by Domain Name System (DNS)
+based service discovery. For more information about discovering services, see 
+[Discovering services](https://kubernetes.io/docs/concepts/services-networking/service/#discovering-services)
+in the k8 documentation.
+
