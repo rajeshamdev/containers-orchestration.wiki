@@ -1,4 +1,6 @@
 
+# Intro and Core Concepts:
+
 The word Kubernetes comes from the Greek word for helmsman or pilot. In kubernetes icon,
 we see a helm or a steering wheel of a ship. Kubernetes as the platform acting as the
 pilot, field workloads, while you set the destination.
@@ -178,4 +180,29 @@ environment where Kubernetes is running.
 
 From there, Kubernetes handles a lot of the operational work for you.
 
+**Horizontal Pod Autoscaler (HPA)**: 
+
+k8 automatically scales the number of Pods in a Deployment or ReplicaSet based on observed CPU utilization or other select metrics.
+
+Here’s a sample YAML configuration for an HPA that scales a Deployment based on CPU usage:
+
+    apiVersion: autoscaling/v2beta2
+    kind: HorizontalPodAutoscaler
+    metadata:
+      name: example-hpa
+      namespace: default
+    spec:
+      scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: example-deployment  # Name of the Deployment to scale
+    minReplicas: 1  # Minimum number of Pods
+    maxReplicas: 10  # Maximum number of Pods
+    metrics:
+    - type: Resource
+      resource:
+        name: CPU
+        target:
+          type: Utilization
+          averageUtilization: 50  # Target CPU utilization percentage
 
