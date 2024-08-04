@@ -48,7 +48,7 @@ resource in different namespaces. This provides some isolation within a single c
 naming clashes. Some k8 services themselves run in a special namespace.
 
 
-**pod**
+**pod:**
 
 A Pod is the smallest k8 object. A Pod represents one or more containers running on your cluster.
 One container per Pod is a pretty common use case. If your application does require multiple, tightly
@@ -62,6 +62,60 @@ scheduled to run on a node in your cluster. If the node exits, failed, or is rem
 it won't be launched again. Working with a workload resource, like a deployment or a job, will probably
 be a better match for your requirements.
 
+
+**deployment object:**
+
+
+** service object:**
+
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: example-deployment
+      labels:
+        app: example-app
+    spec:
+      replicas: 3  # Number of pod replicas
+      selector:
+        matchLabels:
+          app: example-app
+    template:
+      metadata:
+        labels:
+          app: example-app
+      spec:
+        containers:
+        - name: example-container
+          image: nginx:latest  # Container image to use
+          ports:
+          - containerPort: 80  # Port the container exposes
+         resources:
+           requests:
+             memory: "64Mi"
+             cpu: "250m"
+           limits:
+             memory: "128Mi"
+             cpu: "500m"
+        imagePullSecrets:
+        - name: my-registry-key  # Optional secret for pulling images from private registries
+
+Breakdown of the Specification:
+ * apiVersion: apps/v1: Defines the API version used to manage the Deployment.
+ * kind: Deployment: Specifies that this is a Deployment resource.
+ * metadata: Contains metadata about the Deployment, such as its name and labels.
+ * spec: Defines the desired state of the Deployment.
+     * replicas: Number of Pod replicas to maintain.
+     * selector: Defines how the Deployment finds which Pods to manage. It matches Pods with the app: example-app label.
+     * template: Describes the Pods to be created.
+       * metadata: Labels for the Pods created by the Deployment.
+       * spec: Specification for the Pod containers.
+         * containers: List of containers in each Pod.
+            * name: Name of the container.
+            * image: Docker image to use for the container.
+            * ports: List of ports to expose from the container.
+            * resources: Requests and limits for CPU and memory resources.
+         * imagePullSecrets: (Optional) Specifies a secret for accessing private container registries.
 
 
 
