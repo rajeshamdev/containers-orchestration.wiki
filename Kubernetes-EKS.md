@@ -65,10 +65,6 @@ be a better match for your requirements.
 
 **deployment object:**
 
-
-** service object:**
-
-
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -118,6 +114,8 @@ Breakdown of the Specification:
          * imagePullSecrets: (Optional) Specifies a secret for accessing private container registries.
 
 
+
+**service object:**
 
 
 
