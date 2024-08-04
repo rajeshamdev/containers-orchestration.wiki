@@ -1,7 +1,7 @@
 
 The word Kubernetes comes from the Greek word for helmsman or pilot. In kubernetes icon,
-we see a helm or a steering wheel of a ship. Kubernetes, as the platform acting as the pilot, field
-workloads, while you set the destination.
+we see a helm or a steering wheel of a ship. Kubernetes, as the platform acting as the
+pilot, field workloads, while you set the destination.
 
 **Definition**: Kubernetes is a portable, extensible, open-source platform for managing containerized
 workloads and services that facilitate both declarative configuration and automation.
