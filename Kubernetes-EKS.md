@@ -229,5 +229,5 @@ Here’s a sample YAML configuration for an HPA that scales a Deployment based o
          * averageUtilization: The target average CPU utilization percentage across Pods.
 
 
-**K8 cluster auto scaler:**
+**k8 cluster auto scaler:**
 
