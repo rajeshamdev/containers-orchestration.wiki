@@ -7,8 +7,7 @@ pilot, field workloads, while you set the destination.
 workloads and services that facilitate both declarative configuration and automation.
 
 k8 is going to help with the deployment, maintenance, and scaling of your applications. We can interact
-with k8 declaratively. A Kubernetes cluster runs on many nodes. To launch container on to worker nodes,
-tell k8 every step that needs to be performed to deploy containers. Instead, I describe to k8
+with k8 declaratively. A Kubernetes cluster runs on many nodes. To launch container - describe to k8
 the desired state. Controllers observe the current state of the cluster and work to make the changes
 needed to bring the system to the desired state. The desired state is described using k8 objects,
 like Pods and services. States of these objects described in to a YAML file, and check these into source
