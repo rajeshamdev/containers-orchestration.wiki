@@ -22,7 +22,7 @@ The API itself can be extended with a custom controller. With a custom controlle
 to the Kubernetes API, and now you work with your new resource declaratively, just as you would with in-built
 k8 resources. In fact, some of the core features of k8 are implemented as custom controllers.
 
-AWS Controllers from k8 is an open-source project from AWS, which has been implemented as a custom controller
+AWS controllers from k8 is an open-source project from AWS, which has been implemented as a custom controller
 for AWS service resources. With AWS Controllers for k8 installed in a cluster, you can define and use AWS resources,
 like an S3 bucket, directly from Kubernetes. There are many more forms of extensions for scheduling, storage, and
 networking. k8 comes with a lot of power and flexibility. This also does come with a bit of a learning curve and
