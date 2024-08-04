@@ -154,5 +154,14 @@ This example defines a ClusterIP service, which is suitable for internal communi
 If you need external access, you might choose NodePort or LoadBalancer based on your requirements and the
 environment where Kubernetes is running.
 
+Summary of core concepts:
+
+ * A k8 cluster is made up of worker nodes where your containers run
+ * You interact with a k8 API inside the control plane nodes to describe the desired state of the containers and services in your cluster.
+ * The control plane coordinates the containers running on worker nodes.
+ * A Pod is the smallest deployable unit in Kubernetes. A Pod is home for one or more containers running on your worker nodes. You probably aren't directly creating Pods.
+ * We can use a workload resource, like a deployment to describe to Kubernetes our requirements
+
+From there, Kubernetes handles a lot of the operational work for you.
 
 
