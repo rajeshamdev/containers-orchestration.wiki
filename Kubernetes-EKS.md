@@ -29,4 +29,4 @@ networking. k8 comes with a lot of power and flexibility. This also does come wi
 some operational overhead. Amazon Elastic Kubernetes Service (EKS) fully managed, 100-percent-upstream implementation
 of k8 from AWS.
 
-
+kops and kubeadm, you can use to build a self-managed cluster
