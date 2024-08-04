@@ -16,7 +16,7 @@ practices. Source control now gives me a full paper trail of the history of chan
 state.
 
 The k8 platform has been designed to be extensible. There are multiple locations in k8 that can be
-configured to work with many extension points. The kubectl binary is how you spend most of your time
+configured to work with many extension points. The `kubectl` binary is how you spend most of your time
 with the k8 API. The kubectl can be extended with plugins, like inserting your own form of authentication.
 The API itself can be extended with a custom controller. With a custom controller, you add a new endpoint
 to the Kubernetes API, and now you work with your new resource declaratively, just as you would with in-built
