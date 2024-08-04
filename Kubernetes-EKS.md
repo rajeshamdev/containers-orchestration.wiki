@@ -63,7 +63,8 @@ it won't be launched again. Working with a workload resource, like a deployment 
 be a better match for your requirements.
 
 
-**deployment object:**
+**deployment object:** a k8 `Deployment` specification (spec) defines the desired state for a set of
+Pods and manages the deployment and scaling of those Pods.
 
     apiVersion: apps/v1
     kind: Deployment
