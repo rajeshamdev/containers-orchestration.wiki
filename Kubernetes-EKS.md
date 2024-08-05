@@ -53,9 +53,9 @@ naming clashes. Some k8 services themselves run in a special namespace.
 **pod:**
 
 A Pod is the smallest k8 object. A Pod represents one or more containers running on your cluster.
-One container per Pod is a pretty common use case. If your application does require multiple, tightly
-coupled containers, you can define a Pod with multiple containers. Keep in mind, `we scale applications`
-`by scaling the number of Pods for an application`. Scaling a multiple container Pod, we'll need to create
+One container per Pod is a pretty common use case. If application requires multiple tightly
+coupled containers, you can define a Pod with multiple containers. `We scale applications` by scaling
+the number of Pods for an application`. Scaling a multiple container Pod, we'll need to create
 new Pods with all the containers in the Pod. You may choose to do this for a sidecar pattern. A sidecar
 pattern involves moving some peripheral tasks, like proxying and logging, away from application code and
 into a container that is always deployed with your application. You probably aren't creating Pods directly
