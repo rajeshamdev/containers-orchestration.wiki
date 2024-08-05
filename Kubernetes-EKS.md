@@ -247,6 +247,7 @@ worker node scaling options:
  * [Kubernetes Cluster Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler)
  * [Karpenter](https://karpenter.sh/) can intelligently grow and shrink your worker nodes.
 
+
 Imagine that you are hosting a service over multiple Pods — the number of Pods might grow or shrink. How will
 dependent applications discover the location to communicate with your services?
 
@@ -259,4 +260,77 @@ The clusterIP can be discovered by using environment variables set by k8 or by D
 based service discovery. For more information about discovering services, see 
 [Discovering services](https://kubernetes.io/docs/concepts/services-networking/service/#discovering-services)
 in the k8 documentation.
+
+
+An application is run on multiple Pods across multiple nodes. k8 is built to scale with workloads in more
+than one dimension.  We can scale:
+ * Pods and
+ * cluster nodes
+
+As the demand for applications increases, applications may see OOM (out of memory) or over CPU utilization. In such cases,
+scale the application horizontally by increasing the replica count, or the number of Pods used by my application.
+HorizontalPodAutoscalerSpec is one solution to tell k8 the min and max number of replicas. 
+The Horizontal Pod Autoscaler will grow or shrink the number of Pods to try and match your target metrics.
+The scheduler will scale the number of Pods using the current ratio of metric to the desired metric. For example,
+if four Pods are causing 80 percent CPU utilization, and we have a desired CPU utilization of 40 percent,
+80 divided by 40 is two, so the algorithm will double the number of Pods.
+
+
+We also have of a Vertical Pod Autoscaler, but before we talk about the Vertical Pod Autoscaler,
+let's talk about resource management with requests and limits. 
+
+A PodSpec contains one or more container definitions. You can also include a resource requirements objects
+in your container definitions. Resource requirements and resource requests are limits for CPU and memory.
+The request setting is used by the Kubernetes scheduler to find a node to run your Pod.
+
+In the example, the request property is telling Kubernetes my container wants to run on a node where there
+is 200 MB of memory and 500 millicpu. The Kubernetes scheduler ensures my container will be placed on a
+node where the requested resources are available. A container can exceed the request resources.
+A container cannot exceed the limit resources. For example, your container requests 200 MB of memory and
+a limit of 400 MB of memory. The Kubernetes scheduler will find a node with enough memory to satisfy the
+200 MB memory request. If your container exceeds the 400 MB limit, the container runtime will enforce the
+limit, and your container processes will be terminated within out-of-memory error.
+
+
+You can set resource requests manually, or consider the Vertical Pod Autoscaler. The Vertical Pod Autoscaler
+observes usage for your containers and uses this to set the request value for your containers. A better-informed
+request setting will allow Kubernetes to better place your Pods within the cluster. We've said the Kubernetes
+scheduler looks for a node that has the capacity to meet your requested resources for a container. The resources
+in my cluster are not infinite. If I'm attempting to create a new Pod and there are insufficient resources, I will
+see a failure. We can now think about scaling on another dimension, the number of worker nodes. Like a lot of things
+in Kubernetes, there are many ways to approach scaling your cluster resources. We can talk about two different
+options. Kubernetes Cluster Autoscaler can automatically add nodes when the cluster is failing to launch Pods because
+the scheduler cannot find resources, and shrinks nodes when underutilization is detected. Kubernetes Autoscaler is part
+of the core Kubernetes project and runs in the cluster control plane. Kubernetes Cluster Autoscaler is cloud-provider aware.
+In AWS, EC2 Auto Scaling groups are used by the autoscaler to grow and shrink your worker nodes. Our second option is Karpenter.
+Karpenter is an open-source project in the AWS GitHub account. Like the Kubernetes Cluster Autoscaler, Karpenter detects Pod
+schedule errors and turns on nodes to host them. With Karpenter, you configure a provisioner that defines properties, like
+time to live seconds until expired, the period to expire, and terminate the node after launch. Time to live seconds after empty,
+the number of seconds a node with no Pods will run before it is scaled down. Requirements used to determine the type of node
+launch, for example, a list of instance types. Karpenter looks at scheduling constraints on your Pod definitions, and the
+requirements in the provisioner to turn on an instance that matches your requirements. Karpenter schedules and binds Pods to a
+node when the node is launched. This gives you an improvement over the Kubernetes Cluster Autoscaler for node startup latency.
+
+
+Okay, we've gone over a few different options for scaling the Pods and the cluster nodes that are hosting your applications.
+If I'm hosting a service over multiple Pods that may grow and shrink, how will dependent applications discover the location
+to communicate with your services? This can be done with service discovery.
+
+A service that is only accessed from inside the cluster will be created with a cluster IP. The cluster IP is a load balanced
+IP address. Traffic to this IP address will be forwarded to the matching Pods for the service. The cluster IP is proxied by
+the kube-proxy running on each of your Kubernetes nodes. Kube-proxy contains rules that are updated as the Pods and services
+are created and removed. It's important to note that we are relying on proxying to route our communications into Pods, not
+round-robin DNS. Round-robin DNS has historically caused issues with clients ignoring time-to-live settings and caching DNS
+records. How does a consuming service discover a services cluster IP? Kubernetes offers two ways to do this, environment
+variables and DNS records. Your Pods in a Kubernetes cluster will be created with environment variables with information
+about every active service in the cluster. If you are running a DNS service in your cluster, like the CoreDNS add-on, you
+can query for service information via DNS-based service discovery. Each service will have an A record that contains the cluster IP,
+and an SRV record, which contains information like priority, weight, and port number. So now, your applications running in a
+cluster have two ways to find a cluster IP for a service, with environment variables and DNS records. Remember traffic to a
+cluster IP is proxied to multiple Pods on multiple nodes via queue proxy running on your cluster nodes. When everything is
+configured to use service discovery, your applications don't need to worry about any of the details. Your applications can
+keep doing what they're doing, and Kubernetes will handle a lot of the networking for you.
+
+
+
 
