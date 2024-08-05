@@ -58,11 +58,12 @@ coupled containers, you can define a Pod with multiple containers. `We scale app
 the number of Pods for an application`. Scaling a multiple container Pod, we'll need to create
 new Pods with all the containers in the Pod. You may choose to do this for a sidecar pattern. A sidecar
 pattern involves moving some peripheral tasks, like proxying and logging, away from application code and
-into a container that is always deployed with your application. You probably aren't creating Pods directly
-in a cluster yourself. Pods are considered ephemeral. If you ask k8 to create a Pod, the Pod will be
-scheduled to run on a node in your cluster. If the node exits, failed, or is removed to recover resources,
-it won't be launched again. Working with a workload resource, like a deployment or a job, will probably
-be a better match for your requirements.
+into a container that is always deployed with your application.
+
+You probably aren't creating Pods directly in a cluster yourself. Pods are considered ephemeral. If you
+ask k8 to create a Pod, the Pod will be scheduled to run on a node in your cluster. If the node exits,
+failed, or is removed to recover resources, it won't be launched again. Working with a workload resource,
+like a deployment or a job, will probably be a better match for your requirements.
 
 
 **deployment object:** a k8 `Deployment` specification (spec) defines the desired state for a set of
