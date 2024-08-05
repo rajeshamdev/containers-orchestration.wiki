@@ -67,10 +67,7 @@ like a deployment or a job, will probably be a better match for your requirement
 
 [Managing Pods with Deployment object](https://github.com/rajeshamdev/containers-orchestration/wiki/Deployment-k8-object)
 
-**service object:** a k8 `Service` object is used to expose a set of Pods as a network service. It can
-be used to load-balance traffic across multiple Pods and make them accessible from other services or external clients.
-
-[Service Object](https://github.com/rajeshamdev/containers-orchestration/wiki/Service-K8-object)
+[Load Balance across Pods using Service object](https://github.com/rajeshamdev/containers-orchestration/wiki/Service-K8-object)
 
 
 **Summary of core concepts:**
