@@ -35,7 +35,7 @@ of k8 from AWS.
 **Core Concepts**
 
 In a k8 cluster, your containers are run on worker nodes. A cluster may have one or many worker nodes.
-When a k8 creating cluster in AWS, EC2 instances are used as nodes in my cluster. If you are self-managing
+When a k8 creating cluster in AWS, EC2 instances are used as nodes in cluster. If you are self-managing
 k8, you are also turning on hosts for your control plane. The control plane hosts the k8 API. You interact
 with the API. In turn, the control plane deploys and manages containers on the worker nodes. For a highly
 available k8s cluster, you'll need multiple control plane nodes to protect against failure. There are utilities,
